@@ -44,6 +44,19 @@ app.use(function (err, req, res, next) {
     err.message = "Invalid ID format.";
   }
 
+  // wrong or missing form fields (for example a username with spaces) -> 400
+  if (err.name === "ValidationError") {
+    err.status = 400;
+    err.message = Object.values(err.errors).map(function (e) { return e.message; }).join(" ");
+  }
+
+  // the same email or username saved twice at the same moment -> 400 with a clear message
+  if (err.code === 11000) {
+    let field = Object.keys(err.keyPattern || {})[0] || "value";
+    err.status = 400;
+    err.message = "This " + field + " is already taken.";
+  }
+
   // render the error json
   res.status(err.status || 500);
   res.json({

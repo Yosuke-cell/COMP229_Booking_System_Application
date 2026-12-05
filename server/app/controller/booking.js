@@ -7,6 +7,7 @@
 
 
 let BookingModel = require("../model/booking");
+let History = require("./history");
 
 //filter for avoiding duplication booking
 async function findConflict(catName, startDate, endDate, excludeId) {
@@ -103,6 +104,12 @@ module.exports.getByID = async function (req, res, next) {
 //create booking
 module.exports.createBooking = async function (req, res, next) {
   try {
+    // optional comment for the history; it is not a booking field
+    let { comment, error } = History.readComment(req);
+    if (error) {
+      return res.status(400).json({ success: false, message: error });
+    }
+
     req.body.user = req.auth.id;
     // only admin can set status (users get the default "pending")
     if (!req.auth.admin) {
@@ -141,6 +148,9 @@ module.exports.createBooking = async function (req, res, next) {
     let result = await BookingModel.create(newBooking);
     console.log(result);
 
+    // audit trail: who created the booking, when, and why
+    await History.record(req, result._id, "created", comment);
+
     res.json({
       success: true,
       message: "Booking added successfully.",
@@ -171,6 +181,12 @@ module.exports.updateBooking = async function (req, res, next) {
       });
     }
     delete req.body.user;
+
+    // optional comment for the history; it is not a booking field
+    let { comment, error } = History.readComment(req);
+    if (error) {
+      return res.status(400).json({ success: false, message: error });
+    }
 
     if(!req.auth.admin){
       delete req.body.status;
@@ -210,6 +226,10 @@ module.exports.updateBooking = async function (req, res, next) {
     );
     console.log(result);
 
+    // audit trail: compare before and after, then save who changed what
+    let changes = History.changedFields(booking, result);
+    await History.record(req, result._id, "updated", comment, changes);
+
     res.json({
       success: true,
       message: "Bookings updated successfully.",
@@ -240,6 +260,18 @@ module.exports.deleteBooking = async function (req, res, next) {
         message: "You are not allowed to cancel this booking.",
       });
     }
+    if (booking.status === "cancelled") {
+      return res.status(400).json({
+        success: false,
+        message: "This booking is already cancelled.",
+      });
+    }
+
+    // optional comment for the history, sent in the JSON body of the DELETE request
+    let { comment, error } = History.readComment(req);
+    if (error) {
+      return res.status(400).json({ success: false, message: error });
+    }
 
     // only cancel AFTER the checks pass
     let result = await BookingModel.findByIdAndUpdate(
@@ -248,6 +280,9 @@ module.exports.deleteBooking = async function (req, res, next) {
       { new: true },
     );
     console.log(result);
+
+    // audit trail: the booking is kept, the cancel is recorded
+    await History.record(req, result._id, "cancelled", comment, ["status"]);
 
     res.json({
       success: true,

@@ -15,6 +15,16 @@ let UserSchema = new Schema(
   {
     firstName: String,
   lastName: String,
+  // Shown in the booking history. Required for new accounts (checked in the
+  // controller); "sparse" lets older accounts without a username stay valid.
+  username: {
+    type: String,
+    trim: true,
+    lowercase: true,
+    unique: true,
+    sparse: true,
+    match: [/^[a-z0-9._]{3,30}$/, "Username must be 3 to 30 letters, numbers, dots or underscores."]
+  },
   email: {
     type: String,
     unique: true,
