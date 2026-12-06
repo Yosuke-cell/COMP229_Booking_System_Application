@@ -532,3 +532,6 @@ small {
 .project-team p {
   color: var(--muted);
 }
+
+/* Booking audit trail; preserve line breaks in user comments. */
+.history-list{padding-left:1.4rem}.history-list li{padding:18px 0;border-bottom:1px solid var(--line)}.history-list p{margin:8px 0}.history-comment{white-space:pre-wrap;overflow-wrap:anywhere}.history-list time{font-size:14px;color:var(--muted)}
