@@ -22,7 +22,8 @@ module.exports.signin = async function (req, res, next) {
       return res.status(401).json({ success: false, message: "Email or password is incorrect." });
     }
 
-    let payload = { id: user._id, email: user.email, admin: user.admin };
+    // username is in the token so the frontend can show who is logged in
+    let payload = { id: user._id, username: user.username, email: user.email, admin: user.admin };
     let token = jwt.sign(payload, privatekey, { algorithm: 'HS512', expiresIn: '1d' });
 
     res.json({ success: true, message: "User authenticated successfully.", token: token });

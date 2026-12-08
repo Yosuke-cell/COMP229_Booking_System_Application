@@ -54,7 +54,7 @@
             "url": "{{baseUrl}}/api/users",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"firstName\": \"UserA\",\n  \"lastName\": \"Test\",\n  \"email\": \"a{{runId}}@test.com\",\n  \"password\": \"123456\"\n}",
+              "raw": "{\n  \"firstName\": \"UserA\",\n  \"lastName\": \"Test\",\n  \"username\": \"usera{{runId}}\",\n  \"email\": \"a{{runId}}@test.com\",\n  \"password\": \"123456\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -103,7 +103,7 @@
             "url": "{{baseUrl}}/api/users",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"firstName\": \"UserB\",\n  \"lastName\": \"Test\",\n  \"email\": \"b{{runId}}@test.com\",\n  \"password\": \"123456\"\n}",
+              "raw": "{\n  \"firstName\": \"UserB\",\n  \"lastName\": \"Test\",\n  \"username\": \"userb{{runId}}\",\n  \"email\": \"b{{runId}}@test.com\",\n  \"password\": \"123456\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1128,7 +1128,7 @@
             "url": "{{baseUrl}}/api/users",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"firstName\": \"UserC\",\n  \"lastName\": \"Test\",\n  \"email\": \"c{{runId}}@test.com\",\n  \"password\": \"123456\",\n  \"admin\": true\n}",
+              "raw": "{\n  \"firstName\": \"UserC\",\n  \"lastName\": \"Test\",\n  \"username\": \"userc{{runId}}\",\n  \"email\": \"c{{runId}}@test.com\",\n  \"password\": \"123456\",\n  \"admin\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"

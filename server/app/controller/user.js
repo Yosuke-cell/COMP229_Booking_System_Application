@@ -9,6 +9,16 @@
 
 let UsersModel = require("../model/user");
 
+// Returns an error message if this username is taken by another account, otherwise null
+async function usernameTaken(username, ownId) {
+  let filter = { username: String(username).trim().toLowerCase() };
+  if (ownId) {
+    filter._id = { $ne: ownId };
+  }
+  let other = await UsersModel.exists(filter);
+  return other ? "This username is already taken." : null;
+}
+
 // Returns true if the logged-in user is the owner of this account or an admin
 function canAccess(req, userId) {
   return req.auth.id === userId || req.auth.admin;
@@ -73,6 +83,19 @@ module.exports.createUser = async function (req, res, next) {
   try {
     // nobody can make themselves admin when signing up
     delete req.body.admin;
+
+    // every new account needs a username (it is shown in the booking history)
+    if (typeof req.body.username !== "string" || req.body.username.trim() === "") {
+      return res.status(400).json({
+        success: false,
+        message: "Username is required.",
+      });
+    }
+    let taken = await usernameTaken(req.body.username);
+    if (taken) {
+      return res.status(400).json({ success: false, message: taken });
+    }
+
     let newUser = UsersModel(req.body);
 
     let result = await UsersModel.create(newUser);
@@ -110,6 +133,13 @@ module.exports.updateUser = async function (req, res, next) {
 
     if (req.body.firstName) user.firstName = req.body.firstName;
     if (req.body.lastName) user.lastName = req.body.lastName;
+    if (req.body.username) {
+      let taken = await usernameTaken(req.body.username, user._id);
+      if (taken) {
+        return res.status(400).json({ success: false, message: taken });
+      }
+      user.username = req.body.username;
+    }
     if (req.body.email) user.email = req.body.email;
     if (req.body.password) user.password = req.body.password;
     user.updated = Date.now();

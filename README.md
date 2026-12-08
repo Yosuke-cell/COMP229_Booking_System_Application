@@ -38,7 +38,7 @@ npm start
 
 | Method | URL | Auth | Description |
 |---|---|---|---|
-| POST | /api/users | No | Sign up |
+| POST | /api/users | No | Sign up (username, email, password required) |
 | POST | /api/users/signin | No | Sign in (returns token) |
 | GET | /api/users | Admin | List users |
 | GET | /api/users/:id | Owner/Admin | Get user |
@@ -50,6 +50,7 @@ npm start
 | PUT | /api/bookings/:id | Owner/Admin | Update booking |
 | DELETE | /api/bookings/:id | Owner/Admin | Cancel booking (soft delete) |
 | GET | /api/bookings/public | No | View public availability |
+| GET | /api/bookings/:id/history | Owner/Admin | Booking history (audit trail), newest first |
 
 Protected routes need the header: `Authorization: Bearer <token>`
 
@@ -58,3 +59,18 @@ Protected routes need the header: `Authorization: Bearer <token>`
 - End date must be after start date (400)
 - The same cat cannot be booked twice for overlapping times (409)
 - Only admins can change a booking's status (`pending` / `confirmed` / `cancelled`)
+- A cancelled booking cannot be cancelled again (400)
+
+## Booking history (audit trail)
+
+Every create, update and cancel saves one history entry with the username, the date and time, and a comment.
+
+- `POST`, `PUT` and `DELETE` on `/api/bookings` accept an optional `comment` (text, max 500 characters) in the JSON body.
+- Without a comment, the server writes one: "Booking created.", "Changed title and end time.", "Booking cancelled."
+- `GET /api/bookings/:id/history` returns `{ success, data: [ { id, username, action, comment, changes, date } ] }`. `action` is `created`, `updated` or `cancelled`.
+
+## Usernames
+
+- Sign up needs a `username`: 3 to 30 letters, numbers, dots or underscores, unique, saved in lowercase.
+- Sign in still uses email and password. The token also carries the username.
+- Accounts made before usernames existed show their email in the history. They can add a username with `PUT /api/users/:id`.
