@@ -1,7 +1,12 @@
 # COMP229 Booking System Application
 
-Backend REST API for a cat booking system (Node.js, Express, MongoDB, JWT).
-Cat lovers can sign up, sign in, and book time to spend with cats owned by their owners (create / view / update / cancel bookings).
+## Purrfect Stack
+
+Purrfect Stack is a web-based cat café booking system developed using the MERN stack (MongoDB, Express.js, React, and Node.js).
+
+The application allows users to create accounts, sign in, and manage reservations to spend time with cats at a café. Users can check public availability, create bookings, view their reservations, update or cancel bookings, and access their booking history.
+
+The application includes a React-based frontend and a RESTful backend API, with MongoDB handling data storage and JWT providing user authentication.
 
 ## Team
 
@@ -17,14 +22,61 @@ Cat lovers can sign up, sign in, and book time to spend with cats owned by their
 
 See the [live URL](https://comp229-booking-system-application.onrender.com/) 
 
-## Setup
+## Run
+
+### Prerequisites
+
+* Node.js 22.12+ or a current supported version
+* MongoDB  (or use MongoDB Atlas)
+
+### Backend Setup
+
+Open a terminal in the project folder and run:
 
 ```
 cd server
 npm install
-# create a .env file using .env.example
+```
+
+### Create a .env file
+
+Create a .env file inside the server directory
+
+Use .env.example as a reference and replace the example values with your own configurations
+
+### Start the backend
+
+```
 npm start
 ```
+
+### Frontend Setup and Start
+
+```sh
+cd client
+npm ci
+npm run dev
+```
+
+### Build and deploy
+
+To generate a production build of the frontend:
+
+```sh
+npm run build
+npm run preview
+```
+
+Deploy `client/dist` as a static site after building. This commit does not change the Express server's routes or its existing Render deployment.
+The API defaults to the Render URL in the repository README. Set `VITE_API_URL` at build time, or use Connection settings in the footer for a local API.
+JWTs are session-scoped. Switching API origins logs the user out.
+
+Only existing endpoints are used. Booking cancellation calls the backend's
+DELETE endpoint, which changes status to cancelled rather than deleting data.
+
+Verification: production build succeeded and dependency audit reported no known
+vulnerabilities at migration time. Live authenticated API and browser visual
+checks are not covered by the build verification.
 
 ## Environment variables
 
@@ -74,3 +126,25 @@ Every create, update and cancel saves one history entry with the username, the d
 - Sign up needs a `username`: 3 to 30 letters, numbers, dots or underscores, unique, saved in lowercase.
 - Sign in still uses email and password. The token also carries the username.
 - Accounts made before usernames existed show their email in the history. They can add a username with `PUT /api/users/:id`.
+
+## Acknowledgements
+
+### Libraries
+
+This project was developed using the following libraries:
+
+* [React](https://react.dev/) (Meta)
+
+* [Bootstrap](https://getbootstrap.com/)
+
+* [Express](https://expressjs.com/)
+
+* [Mongoose](https://mongoosejs.com/)
+
+### Photography
+
+All images used were extracted from [Unsplash](https://unsplash.com/).
+
+* [Gipsy the Cat was sitting on a bookshelf one afternoon and just stared right at me, kinda saying: “Will you take a picture already?”](https://unsplash.com/photos/black-and-white-cat-lying-on-brown-bamboo-chair-inside-room-gKXKBY-C-Dk) by Manja Vitolic
+
+* [The essentials of a good conversation.](https://unsplash.com/photos/three-person-holding-beverage-cups-6VhPY27jdps) by Nathan Dumlao
