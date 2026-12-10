@@ -1,6 +1,6 @@
 /**
  * Cat Booking System
- * Group Member: Yosuke Nakamura, Tolga Unal, Yuhan Su, GYUBIN MUN, Juan Rojas Calvimontes
+ * Purrfect Stack | COMP229 | Developers: Gyubin Mun 301520556; Yosuke Nakamura 301526834; Juan Rojas 301520306; Tolga Unal 301439216; Yuhan Su 301533347.
  * This file imports and configure MongoDB connection, imports express application, set up listenning ports, handle ports errors, and initialize the backend.
  */
 
