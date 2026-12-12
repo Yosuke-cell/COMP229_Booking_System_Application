@@ -20,7 +20,8 @@ The application includes a React-based frontend and a RESTful backend API, with 
 
 ## Live Application
 
-See the [live URL](https://comp229-booking-system-application.onrender.com/) 
+Backend API: [live URL](https://comp229-booking-system-application.onrender.com/)
+Frontend: [live URL](https://comp229-booking-system-application-1.onrender.com/) 
 
 ## Run
 
